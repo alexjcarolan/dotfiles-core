@@ -1,0 +1,76 @@
+{
+  flake.modules.darwin.core =
+    { config, ... }:
+    let
+      user = config.system.primaryUser;
+    in
+    {
+      system.defaults = {
+        NSGlobalDomain = {
+          AppleInterfaceStyleSwitchesAutomatically = true;
+          AppleKeyboardUIMode = 2; # Enable: Keyboard tab navigation
+          AppleShowAllExtensions = true;
+          InitialKeyRepeat = 15;
+          KeyRepeat = 2;
+          AppleEnableSwipeNavigateWithScrolls = false; # Disable: Two-finger swipe for navigation
+          "com.apple.mouse.tapBehavior" = 1; # Enable: Tap to click
+        };
+
+        dock = {
+          autohide = true;
+          mru-spaces = false; # Disable: Automatic space rearrangement
+          show-recents = false;
+          wvous-br-corner = 1; # Disable: Bottom-right hot corner action
+        };
+
+        finder = {
+          _FXSortFoldersFirst = true;
+          _FXSortFoldersFirstOnDesktop = true;
+          FXEnableExtensionChangeWarning = false;
+          FXPreferredViewStyle = "Nlsv"; # Enable: List view
+          NewWindowTarget = "Other";
+          NewWindowTargetPath = "file:///Users/${user}/Downloads/";
+          ShowPathbar = true;
+        };
+
+        trackpad.Clicking = true;
+
+        screencapture.target = "clipboard";
+
+        WindowManager = {
+          EnableTiledWindowMargins = false;
+          EnableTilingByEdgeDrag = false;
+          EnableTilingOptionAccelerator = false;
+          EnableTopTilingByEdgeDrag = false;
+        };
+
+        CustomUserPreferences = {
+          "com.apple.AdLib".allowApplePersonalizedAdvertising = false;
+          "com.apple.finder".ShowRecentTags = false;
+          "com.apple.HIToolbox".AppleFnUsageType = 2; # Enable: Globe key emoji picker
+          NSGlobalDomain."com.apple.mouse.scaling" = 0.5;
+          NSGlobalDomain."com.apple.sound.beep.sound" = "/System/Library/Sounds/Tink.aiff";
+          NSGlobalDomain.NSUserKeyEquivalents = {
+            "Enter Full Screen" = "~^ ";
+            "Exit Full Screen" = "~^ ";
+            "Toggle Full Screen" = "~^ ";
+          };
+          "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+            "60".enabled = false; # Disable: Ctrl-Space
+            "61".enabled = false; # Disable: Ctrl-Option-Space
+            "98".enabled = false; # Disable: Shift-Cmd-/
+          };
+        };
+
+        SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
+      };
+
+      power.sleep.display = 10; # Enable: Sleep after 10 minutes
+
+      # Required: Apply changed defaults without logging out.
+      system.activationScripts.postActivation.text = ''
+        launchctl asuser "$(id -u -- ${user})" sudo --user=${user} -- \
+          /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+      '';
+    };
+}
