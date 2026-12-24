@@ -42,6 +42,12 @@
    cd dotfiles-core && nix run nixpkgs#nh -- darwin switch . -H alexjcarolan-mbp
    ```
 
+7. Restart the system:
+
+   ```zsh
+   sudo shutdown -r now
+   ```
+
 ## Usage
 
 Run these from anywhere:
