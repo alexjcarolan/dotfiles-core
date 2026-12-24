@@ -107,10 +107,11 @@
         SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
       };
 
-      power.sleep.display = 10; # Enable: Sleep after 10 minutes
-
-      # Required: Apply changed defaults without logging out.
       system.activationScripts.postActivation.text = ''
+        # Required: power.sleep.display uses systemsetup which only configures display sleep when charging.
+        pmset -a displaysleep 10
+
+        # Required: Apply changed defaults without logging out.
         launchctl asuser "$(id -u -- ${user})" sudo --user=${user} -- \
           /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
       '';
