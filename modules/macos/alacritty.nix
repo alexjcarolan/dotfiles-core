@@ -1,4 +1,25 @@
 {
+  flake.modules.darwin.core =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    let
+      user = config.system.primaryUser;
+      alacritty = config.home-manager.users.${user}.programs.alacritty.package;
+    in
+    {
+      # Required: Copy Alacritty next to the casks as home-manager copies it to `~/Applications`.
+      home-manager.users.${user}.targets.darwin.copyApps.enable = false;
+
+      system.activationScripts.postActivation.text = ''
+        ${lib.getExe pkgs.rsync} --recursive --checksum --perms --links --copy-unsafe-links --specials --delete --chmod=+w \
+          ${alacritty}/Applications/Alacritty.app/ /Applications/Alacritty.app/
+      '';
+    };
+
   flake.modules.homeManager.core =
     { lib, pkgs, ... }:
     let

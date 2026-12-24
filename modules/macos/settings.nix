@@ -24,7 +24,7 @@
             "/Applications/Visual Studio Code.app"
             "/Applications/Docker.app"
             "/Applications/Obsidian.app"
-            "/Users/${user}/Applications/Home Manager Apps/Alacritty.app"
+            "/Applications/Alacritty.app"
           ];
           persistent-others = [ ];
           show-recents = false;
