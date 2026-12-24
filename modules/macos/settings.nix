@@ -50,6 +50,7 @@
           EnableTilingByEdgeDrag = false;
           EnableTilingOptionAccelerator = false;
           EnableTopTilingByEdgeDrag = false;
+          StandardHideWidgets = true;
         };
 
         CustomUserPreferences = {
