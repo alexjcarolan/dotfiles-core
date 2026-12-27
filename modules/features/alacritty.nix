@@ -77,15 +77,11 @@ in
               mods = "Option";
               chars = "#";
             }
+            # Required: Buttonless decorations breaks native tabs.
             {
-              key = "Right";
-              mods = "Command | Option";
-              action = "SelectNextTab";
-            }
-            {
-              key = "Left";
-              mods = "Command | Option";
-              action = "SelectPreviousTab";
+              key = "T";
+              mods = "Command";
+              action = "CreateNewWindow";
             }
           ];
         };
