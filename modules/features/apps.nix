@@ -7,7 +7,7 @@
       "hyperkey"
       "monitorcontrol"
       "obsidian"
-      "rectangle"
+      "qeude/tap/defi"
       "visual-studio-code"
     ];
   };
