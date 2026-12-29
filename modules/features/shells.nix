@@ -74,7 +74,7 @@
         cp = "cp -i";
         grep = "rg";
         la = "ls -A1 --color=auto";
-        ll = "ls -Al --color=auto";
+        ll = "ls -Ahl --color=auto";
         ln = "ln -i";
         ls = "ls -1 --color=auto";
         md = "mkdir -p";
